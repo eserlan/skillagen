@@ -1,32 +1,40 @@
 # skillagen
 
-Reusable agent skills, shared across projects. Each skill is a plain `SKILL.md` folder, so it works in Claude Code, Codex, Gemini CLI and other agents that read the Agent Skills format.
+Reusable agent skills, shared across projects. Every skill is a plain [Agent Skills](https://agentskills.io) folder (`SKILL.md` plus supporting files), so it works in Claude Code, Codex, Gemini CLI, Cursor and any other agent that reads the format. Nothing here is tied to one agent.
 
 ## Skills
 
-| Plugin | Skill | What it does |
-| --- | --- | --- |
-| `mini-spec` | `mini-spec` | One-file Spec + Plan + Tasks document for focused features, fixes and refactors. |
+| Skill | What it does |
+| --- | --- |
+| [`mini-spec`](skills/mini-spec/SKILL.md) | One-file Spec + Plan + Tasks document for focused features, fixes and refactors. |
 
 ## Install
 
-### Claude Code (plugin marketplace)
+### Any agent: `skills` CLI
 
-```text
-/plugin marketplace add eserlan/skillagen
-/plugin install mini-spec@skillagen
+```bash
+npx skills add eserlan/skillagen
 ```
 
-### Any agent (copy into a repository)
+### Any agent: copy into a repository
 
 ```bash
 git clone https://github.com/eserlan/skillagen.git
 skillagen/scripts/sync.sh path/to/your-repo mini-spec
 ```
 
-This copies the skill to `.agent/skills/mini-spec/` (set `SKILLAGEN_DEST` to change it) and records the source commit in `.skillagen/lock`. Commit the copy in your repository so CI, worktrees and other agents see the same version. Link it into other agent folders (`.claude/skills`, `.agents/skills`) as your project already does.
+This copies the skill to `.agent/skills/mini-spec/` (set `SKILLAGEN_DEST` to change it, for example `.claude/skills` or `.agents/skills`) and records the source commit in `.skillagen/lock`. Commit the copy so CI, worktrees and other agents see the same version. Re-run to update; to pin a version, check out a tag or commit in your `skillagen` clone first.
 
-Re-run the script to update. To pin a version, check out a tag or commit in your `skillagen` clone first.
+Or copy `skills/<name>/` by hand into wherever your agent looks for skills.
+
+### Claude Code: plugin marketplace
+
+```text
+/plugin marketplace add eserlan/skillagen
+/plugin install mini-spec@skillagen
+```
+
+`.claude-plugin/marketplace.json` is only an adapter that points at `skills/`; the skill files are the same ones every other agent uses.
 
 ## Project overlays
 
@@ -35,17 +43,17 @@ Skills here are generic. Project-specific rules (test commands, review gates, UI
 ## Layout
 
 ```text
-.claude-plugin/marketplace.json     # Claude Code marketplace manifest
-plugins/<plugin>/.claude-plugin/plugin.json
-plugins/<plugin>/skills/<skill>/SKILL.md
-scripts/sync.sh                     # copy skills into a project
+skills/<name>/SKILL.md            # the skill (Agent Skills format)
+skills/<name>/...                 # templates, scripts, references
+scripts/sync.sh                   # copy skills into a project
+.claude-plugin/marketplace.json   # optional Claude Code adapter
 ```
 
 ## Adding a skill
 
-1. Create `plugins/<name>/.claude-plugin/plugin.json` and `plugins/<name>/skills/<name>/SKILL.md`.
+1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. The folder name must match `name`.
 2. Keep project details out; describe what the overlay should supply instead.
-3. Add the plugin to `.claude-plugin/marketplace.json` and the table above.
+3. Add it to the table above and as a plugin entry in `.claude-plugin/marketplace.json`.
 4. Run `claude plugin validate .` before pushing.
 
 ## Licence

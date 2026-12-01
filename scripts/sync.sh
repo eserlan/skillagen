@@ -4,7 +4,7 @@
 # Usage:
 #   scripts/sync.sh <target-repo> [skill ...]
 #
-# Copies plugins/*/skills/<skill>/ into <target-repo>/.agent/skills/<skill>/
+# Copies skills/<skill>/ into <target-repo>/.agent/skills/<skill>/
 # (override with SKILLAGEN_DEST, relative to the target repo), replacing the
 # previous copy, and records the source commit in .skillagen/lock.
 # With no skill names, every skill in the repository is synced.
@@ -29,7 +29,7 @@ declare -a skills=()
 if [ "$#" -gt 0 ]; then
   skills=("$@")
 else
-  for dir in "$src_root"/plugins/*/skills/*/; do
+  for dir in "$src_root"/skills/*/; do
     skills+=("$(basename "$dir")")
   done
 fi
@@ -39,7 +39,7 @@ lock="$target/.skillagen/lock"
 touch "$lock"
 
 for skill in "${skills[@]}"; do
-  matches=("$src_root"/plugins/*/skills/"$skill")
+  matches=("$src_root"/skills/"$skill")
   if [ ! -d "${matches[0]}" ]; then
     echo "error: no skill named '$skill'" >&2
     exit 1
