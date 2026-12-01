@@ -23,6 +23,7 @@ Produce one consolidated **Spec + Plan + Tasks** document for focused features, 
    - the project overlay for this skill at `.skillagen/mini-spec.md` in the repository root.
 
    The overlay holds the project's mandatory guardrails (test rules, validation commands, review gates, UI conventions, language). Treat it as part of this skill. Where it conflicts with the generic guidance below, the overlay wins.
+
 2. **Analyse the request and scope.** Clarify intent. State what is strictly in scope and set explicit out-of-scope boundaries to avoid scope creep.
 3. **Read the template** at `template.md` in this skill's directory.
 4. **Fill the three pillars:**
