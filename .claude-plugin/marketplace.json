@@ -1,0 +1,18 @@
+{
+  "name": "skillagen",
+  "owner": {
+    "name": "eserlan"
+  },
+  "metadata": {
+    "description": "Reusable agent skills for spec-driven development, review and promotion work.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "mini-spec",
+      "source": "./plugins/mini-spec",
+      "description": "One-file Spec + Plan + Tasks document for focused features, fixes and refactors.",
+      "category": "development"
+    }
+  ]
+}
