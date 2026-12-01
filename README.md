@@ -47,3 +47,7 @@ scripts/sync.sh                     # copy skills into a project
 2. Keep project details out; describe what the overlay should supply instead.
 3. Add the plugin to `.claude-plugin/marketplace.json` and the table above.
 4. Run `claude plugin validate .` before pushing.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

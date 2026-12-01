@@ -2,6 +2,7 @@
   "name": "mini-spec",
   "version": "0.1.0",
   "description": "One-file Spec + Plan + Tasks document for focused features, fixes and refactors, without full Spec Kit ceremony.",
+  "license": "MIT",
   "author": {
     "name": "eserlan"
   },
